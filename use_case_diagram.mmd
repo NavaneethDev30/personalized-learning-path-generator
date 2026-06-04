@@ -1,0 +1,24 @@
+flowchart LR
+    User([Learner])
+    Gemini([Google Gemini API])
+    Payment([Stripe / Razorpay])
+
+    subgraph Personalized Learning Path Generator
+        UC1((Register & Login))
+        UC2((Input Learning Topic))
+        UC3((Generate Curriculum))
+        UC4((Consume Content & Video))
+        UC5((Take Interactive Quiz))
+        UC6((Upgrade to Premium))
+    end
+
+    User --> UC1
+    User --> UC2
+    User --> UC4
+    User --> UC5
+    User --> UC6
+
+    UC2 --> UC3
+    UC3 <--> Gemini
+    UC5 <--> Gemini
+    UC6 <--> Payment
